@@ -118,7 +118,7 @@ The build is deterministic. The tracked HTML contains exactly one `fetch(` call 
 Current artifact SHA-256:
 
 ```text
-c00db5512fd494f42c77f1f9acd8513d4a26c4f2a4f01408d5cc1e38ce47be6f  dist/naaccr-lri-validator.html
+66decb441e5c9334c844615b9cb10c0d132ab10bbb58e14f9e5d0a867d6db69a  dist/naaccr-lri-validator.html
 ```
 
 ## Privacy

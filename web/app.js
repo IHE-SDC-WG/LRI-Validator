@@ -24,7 +24,8 @@
     "breast-synoptic-summary": "Breast synoptic summary",
     "invalid-ecp-link": "Invalid: CAP eCP response link",
     "invalid-message-type": "Invalid: wrong message type",
-    "invalid-missing-specimen": "Invalid: missing specimen"
+    "invalid-missing-specimen": "Invalid: missing specimen",
+    "invalid-obr32-npi": "Invalid: OBR-32 interpreter NPI separators"
   };
 
   function failInput(text) { inputError.textContent = text; inputError.hidden = false; }

@@ -21,6 +21,7 @@ INVALID_EXAMPLES = {
     "invalid-ecp-link.hl7": "ECP-003",
     "invalid-message-type.hl7": "LRI-15",
     "invalid-missing-specimen.hl7": "STRUCTURE-001",
+    "invalid-obr32-npi.hl7": "LRI-NAACCR-02",
 }
 
 
