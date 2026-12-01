@@ -64,7 +64,8 @@ const validSamples = {
 const invalidSamples = {
   "invalid-ecp-link": { path: "tests/fixtures/negative/invalid-ecp-link.hl7", ruleId: "ECP-003" },
   "invalid-message-type": { path: "tests/fixtures/negative/invalid-message-type.hl7", ruleId: "LRI-15" },
-  "invalid-missing-specimen": { path: "tests/fixtures/negative/invalid-missing-specimen.hl7", ruleId: "STRUCTURE-001" }
+  "invalid-missing-specimen": { path: "tests/fixtures/negative/invalid-missing-specimen.hl7", ruleId: "STRUCTURE-001" },
+  "invalid-obr32-npi": { path: "tests/fixtures/negative/invalid-obr32-npi.hl7", ruleId: "LRI-NAACCR-02" }
 };
 const document = {
   documentElement: new Element("html"),
@@ -138,7 +139,7 @@ async function main() {
   assert.equal(context.__LRI_CATALOG__.schema_version, "1.0.0");
   assert.deepEqual(Object.keys(context.__LRI_SAMPLES__).sort(), [
     "breast-synoptic-summary", "cap-ecp", "invalid-ecp-link", "invalid-message-type", "invalid-missing-specimen",
-    "structured-narrative", "synoptic-segmented", "synoptic-summary", "unstructured-narrative"
+    "invalid-obr32-npi", "structured-narrative", "synoptic-segmented", "synoptic-summary", "unstructured-narrative"
   ]);
   assert.deepEqual(
     JSON.parse(JSON.stringify(context.__LRI_CATALOG__)),
@@ -152,10 +153,12 @@ async function main() {
   }
   assert.deepEqual(elements.sample.children.map(option => option.value), [
     "breast-synoptic-summary", "cap-ecp", "structured-narrative", "synoptic-segmented", "synoptic-summary",
-    "unstructured-narrative", "invalid-ecp-link", "invalid-message-type", "invalid-missing-specimen"
+    "unstructured-narrative", "invalid-ecp-link", "invalid-message-type", "invalid-missing-specimen",
+    "invalid-obr32-npi"
   ]);
-  assert.deepEqual(elements.sample.children.slice(-3).map(option => option.textContent), [
-    "Invalid: CAP eCP response link", "Invalid: wrong message type", "Invalid: missing specimen"
+  assert.deepEqual(elements.sample.children.slice(-4).map(option => option.textContent), [
+    "Invalid: CAP eCP response link", "Invalid: wrong message type", "Invalid: missing specimen",
+    "Invalid: OBR-32 interpreter NPI separators"
   ]);
 
   for (const name of Object.keys(validSamples)) {
