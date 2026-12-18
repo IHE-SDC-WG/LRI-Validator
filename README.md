@@ -4,6 +4,8 @@ This project validates one HL7 v2.5.1 `ORU^R01^ORU_R01` cancer-pathology message
 
 Syntax validation is offline. An optional, user-started registry-content check can query the SEER API for site and histology compatibility, schema-specific field domains, hematopoietic morphology, NAACCR allowed codes, site recode, and multiple-primary rules.
 
+The `sdc-validate` command also checks FHIR R4 resources against the HL7 Cancer Pathology Data Sharing IG using the official HL7 FHIR Validator. See [FHIR IG validation](#fhir-ig-validation).
+
 ## Funding acknowledgment
 
 This work was conducted under the following Centers for Disease Control and Prevention (CDC) Notice of Funding Opportunity (NOFO):
@@ -91,9 +93,39 @@ syntax_report = validate_message(message_text)
 content_report = validate_content(message_text, syntax_valid=syntax_report.valid)
 ```
 
+## FHIR IG validation
+
+`sdc-validate` validates HL7 v2 messages and FHIR resources with one command. It detects each input's format: text starting with `MSH|` (or any other non-FHIR text) goes to the HL7 v2 LRI validator, and text starting with `{` or `<` goes to the FHIR validator. It accepts several files or directories. Directories are searched recursively for `.json`, `.xml`, `.hl7`, `.er7`, and `.txt` files.
+
+FHIR verdicts come from the official [HL7 FHIR Validator](https://github.com/hapifhir/org.hl7.fhir.core) checking the [HL7 Cancer Pathology Data Sharing IG](https://hl7.org/fhir/us/cancer-reporting/) (`hl7.fhir.us.cancer-reporting`). FHIR validation needs Java 17 or later on `PATH` or in `JAVA_HOME`, and a one-time download:
+
+```sh
+uv run sdc-validate fetch
+uv run sdc-validate tests/fixtures/fhir/valid/1.0.1/exchange-bundle.json
+uv run sdc-validate --ig-version 2.0.0 tests/fixtures/fhir/valid/2.0.0/pathology-bundle.json --format json
+uv run sdc-validate tests/fixtures/fhir/valid tests/fixtures/valid/cap-ecp.hl7
+```
+
+`fetch` downloads the pinned validator jar and IG packages, verifies their SHA-256 checksums, and runs the validator once per IG version with network access so it caches every dependency package (about 1.6 GB in total). Everything is stored under `${XDG_CACHE_HOME:-~/.cache}/lri-validator/fhir/`; the validator's `~/.fhir` directory is not used. To prepare an air-gapped machine, run `fetch` on a connected machine and copy that directory to the same location.
+
+| Option | Meaning |
+|---|---|
+| `--ig-version 1.0.1` | STU 1, the default. Bundles are checked against the US Pathology Exchange Bundle unless `Bundle.meta.profile` declares the Reporting Bundle or Content Bundle. |
+| `--ig-version 2.0.0` | STU 2 (published 2025-10-03). Bundles are checked against the US Pathology Bundle. |
+| `--tx <url>` | Check codes against a FHIR terminology server. This sends the coded content of each resource to that server. |
+| `--engine batch` | Launch the validator once for all FHIR inputs in the run. |
+
+FHIR validation is offline by default: the validator runs with `-tx n/a -no-http-access`, so it makes no network requests. Without a terminology server it cannot confirm LOINC, SNOMED CT, UCUM, or VSAC value-set membership. It reports those checks as warnings, and each report carries a coverage notice saying so.
+
+Output uses the same report shape and exit codes as the HL7 v2 path. `ruleset_version` is the IG package and version, `profile` is the top-level profile checked, and each finding's `rule_id` is the validator's message id (or the issue code when it has none). One input prints one report; several inputs print a text block per file, or JSON `{"results": [{"path": ..., "report": ...}]}`. Exit codes are `0` when no input has errors, `1` when any input has errors, and `2` when any input is unreadable or unsupported, or the FHIR engine is unavailable. A missing Java runtime, jar, or package cache is never reported as a pass.
+
+`lri-validate` is unchanged and does not validate FHIR. The single-file HTML page does not validate FHIR either.
+
 ## Coverage boundary
 
 The syntax catalog covers message identity, delimiters, segment structure, required and expected-when-known fields, cardinality, set IDs, NG-FRU and NAACCR profile identifiers (LRI-2/LRI-3 on MSH-21), the eight NAACCR identifier rules, HD_04 assigning-authority components and types (MSH-3 to MSH-6, XCN_03.9/.14, XON_04.6), XCN_03 required and excluded components on every NAACCR provider field, local date/status relationships, the five report styles, table-listed report/section LOINCs, OBX-4 patterns, CAP eCP identifier/repeat/link syntax, and draft-enumerated SPM-9 laterality codes.
+
+FHIR coverage is whatever the pinned validator checks for the selected IG version: structure, cardinality, slicing, fixed values, FHIRPath invariants, references between Bundle entries, and terminology bindings that can be checked without a server. References outside the Bundle are not resolved. See [decision 0003](docs/decisions/0003-fhir-official-validator.md) for the engine choice.
 
 The optional content stage uses conservative extraction. Conflicting candidates are skipped. It does not claim complete cancer staging, reportability determination, CAP eCP dictionary validation, or full terminology membership. Schema field checks apply only when the selected SEER schema publishes a table for an extracted value.
 
@@ -111,6 +143,14 @@ Tests are offline. `tests/fixtures/seer/` contains recorded public SEER response
 
 ```sh
 SEER_API_KEY="..." uv run python scripts/record_seer_fixtures.py
+```
+
+FHIR tests run offline against recorded validator output in `tests/fixtures/fhir/recorded/`, keyed by IG version, profile, and input digest. Tests marked `fhir_engine` run the real validator; they skip when Java or the fetched cache is missing, and a separate CI job runs them with Java installed. Valid FHIR fixtures live in `tests/fixtures/fhir/valid/<ig-version>/`, and negative cases in `tests/fixtures/fhir/negative/cases.json` are JSON Patch edits of those fixtures. After changing fixtures or pinned versions, re-record with a real engine:
+
+```sh
+uv run sdc-validate fetch
+uv run python scripts/record_fhir_fixtures.py
+uv run pytest -m fhir_engine
 ```
 
 The build is deterministic. The tracked HTML contains exactly one `fetch(` call site, restricted to `https://api.seer.cancer.gov/rest/`, and has no external script, style, image, form, or link attributes.

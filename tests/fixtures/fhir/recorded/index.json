@@ -1,0 +1,20 @@
+{
+  "validator_version": "7.0.10",
+  "outcomes": {
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"226cd89d25e111f8d128573aac1c8a37e828d58289e71723b1c3f1415e46aadb\"}": "outcome-9ee6e1d044849070e3f2.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"44235173979452a72751b440f03647555ba45ea4b56a045b4a08a55e6d99d96b\"}": "outcome-12eeaaea308dc048d1d0.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"4cbfc28759ac18433614207ec9098063f06e3547207c3f7b2e0bad8d70ad42aa\"}": "outcome-0d880c0c7229362882a0.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"6c4ddacb82e3895e48d89dc1b4d09a421db3d89446c9a8d0e2dca2902e6c9946\"}": "outcome-66738b842c0adca0bcba.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"7dbd3a9d1dd587f8c0f453d52e69ca7ce211da0533166404bd719cf39d4f53b4\"}": "outcome-61237b4937d705801ca9.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"9d899c50f75397490bdbba3682d2fb387d4260f46a6a033a03f1625254ffa621\"}": "outcome-8627d2913215c9899466.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle\",\"sha256\":\"a71f29d7a9f55e3327e20e6008d6324aa4183760bde954b06294618f619b89f8\"}": "outcome-b75e40e22fd1187c9da3.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-reporting-bundle\",\"sha256\":\"73903cf792dd602fa27235cfbed50cded71c5b5284155ab7132ed52879e97c4d\"}": "outcome-32334abc94b902617012.json",
+    "{\"ig\":\"1.0.1\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-reporting-bundle\",\"sha256\":\"b1ea20d017d0176ffd065ebe250b99c8d75f8792ad5b08df15d2cacf39d4620b\"}": "outcome-23bf0c43a70464d9cb6a.json",
+    "{\"ig\":\"2.0.0\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle\",\"sha256\":\"4a5f4812ef6614c3cc9ffc179866f2706b6585277a30340a02c384df59d6c8c7\"}": "outcome-f766f739a4cfb6e3a8b6.json",
+    "{\"ig\":\"2.0.0\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle\",\"sha256\":\"4dfe45dc4858fb915514205b34cdfd36b88398bb0d4efa7cc3331ec5f143d0fe\"}": "outcome-eb0367c009fdba11c55f.json",
+    "{\"ig\":\"2.0.0\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle\",\"sha256\":\"695a910d0c2394dc259c758db5f46f97e732060c3fe3abbd1e12fd3b6f6f53ef\"}": "outcome-5fc3196b2e0cab737db6.json",
+    "{\"ig\":\"2.0.0\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle\",\"sha256\":\"6dfd88f682089ecaba336736eb3951e42fb62e3ce732962e6d0b27ea68602a67\"}": "outcome-7bf90a3a3ce5890ca1cd.json",
+    "{\"ig\":\"2.0.0\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle\",\"sha256\":\"7106ae30b87f8abebb0e268abd203b2adff78cef7a85bdc1f2b468c4fdc411a9\"}": "outcome-3655fe4af35cc71d1e36.json",
+    "{\"ig\":\"2.0.0\",\"profile\":\"http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle\",\"sha256\":\"b30928713af4ba95725c18b75edd8c7f23392f4eca4913e51a05b8e6d4e39fa3\"}": "outcome-a2db97f96b61161ef8b4.json"
+  }
+}

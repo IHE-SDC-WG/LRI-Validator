@@ -1,0 +1,614 @@
+{
+  "resourceType": "Bundle",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle"
+    ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-0000000000b1"
+  },
+  "type": "document",
+  "timestamp": "2026-02-04T10:06:00-06:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000001",
+      "resource": {
+        "resourceType": "Composition",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-composition"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pathology report document</div>"
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/composition-diagnosticReportReference",
+            "valueReference": {
+              "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000007"
+            }
+          }
+        ],
+        "identifier": {
+          "system": "urn:oid:2.16.840.1.113883.19.5.99999.7",
+          "value": "SYN-DOC-0201"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60568-3",
+              "display": "Pathology Synoptic report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "date": "2026-02-04T10:06:00-06:00",
+        "author": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          }
+        ],
+        "title": "Synthetic breast excision pathology report",
+        "section": [
+          {
+            "title": "Final diagnosis",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "22637-3"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic final diagnosis section</div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000009"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic patient Wren Placeholder</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.1",
+            "value": "SYN-MRN-77120"
+          }
+        ],
+        "name": [
+          {
+            "family": "Placeholder",
+            "given": [
+              "Wren"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1958-11-02"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000003",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pathologist</div>"
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1003000126"
+          }
+        ],
+        "name": [
+          {
+            "family": "Imaginary",
+            "given": [
+              "Teodor"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pathologist role</div>"
+        },
+        "practitioner": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000003"
+        },
+        "organization": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000005"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "81464008",
+                "display": "Clinical pathologist"
+              }
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "555-0111"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000005",
+      "resource": {
+        "resourceType": "Organization",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pathology laboratory</div>"
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1234567893"
+          }
+        ],
+        "active": true,
+        "name": "Synthetic Harbor Pathology Laboratory",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "555-0110"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "200 Sample Street"
+            ],
+            "city": "Mocksville",
+            "state": "WI",
+            "postalCode": "53999",
+            "country": "US"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000006",
+      "resource": {
+        "resourceType": "Specimen",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-specimen"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic breast specimen</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.2",
+            "value": "SYN-SPM-0201"
+          }
+        ],
+        "accessionIdentifier": {
+          "system": "urn:oid:2.16.840.1.113883.19.5.99999.3",
+          "value": "SYN-ACC-26-0201"
+        },
+        "status": "available",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "122737005",
+              "display": "Specimen from breast obtained by excisional biopsy"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "receivedTime": "2026-02-03T09:15:00-06:00",
+        "collection": {
+          "collector": {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          },
+          "collectedDateTime": "2026-02-02T14:30:00-06:00",
+          "method": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "65801008",
+                "display": "Excision"
+              }
+            ]
+          },
+          "bodySite": {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "80248007",
+                "display": "Left breast structure"
+              }
+            ]
+          }
+        },
+        "container": [
+          {
+            "identifier": [
+              {
+                "system": "urn:oid:2.16.840.1.113883.19.5.99999.4",
+                "value": "SYN-CNT-0201"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000008",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pathology order</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.5",
+            "value": "SYN-ORD-0201"
+          }
+        ],
+        "status": "completed",
+        "intent": "order",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "108252007",
+                "display": "Laboratory procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60568-3",
+              "display": "Pathology Synoptic report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "authoredOn": "2026-02-02T08:00:00-06:00",
+        "requester": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+        },
+        "specimen": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000006"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000007",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-diagnostic-report"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic surgical pathology report</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.6",
+            "value": "SYN-RPT-0201"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000008"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "LP7839-6",
+                "display": "Pathology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60568-3",
+              "display": "Pathology Synoptic report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "effectiveDateTime": "2026-02-04T10:00:00-06:00",
+        "issued": "2026-02-04T10:05:00-06:00",
+        "performer": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          }
+        ],
+        "resultsInterpreter": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          }
+        ],
+        "specimen": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000006"
+          }
+        ],
+        "result": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000009"
+          }
+        ],
+        "presentedForm": [
+          {
+            "contentType": "text/plain",
+            "data": "U3ludGhldGljIHBhdGhvbG9neSByZXBvcnQgdGV4dCBmb3IgdmFsaWRhdG9yIHRlc3Rpbmcgb25seS4="
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000009",
+      "resource": {
+        "resourceType": "Observation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-observation"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic Pathology report final diagnosis Narrative</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.20",
+            "value": "SYN-OBS-s1"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/cancer-reporting/CodeSystem/us-pathology-codesystem",
+                "code": "SECTION"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "22637-3",
+              "display": "Pathology report final diagnosis Narrative"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "effectiveDateTime": "2026-02-04T10:00:00-06:00",
+        "performer": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          }
+        ],
+        "specimen": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000006"
+        },
+        "hasMember": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000010"
+          },
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000011"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000010",
+      "resource": {
+        "resourceType": "Observation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-observation"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic Histology and Behavior ICD-O-3 Cancer</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.20",
+            "value": "SYN-OBS-q1"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/cancer-reporting/CodeSystem/us-pathology-codesystem",
+                "code": "QUESTION"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "31205-8",
+              "display": "Histology and Behavior ICD-O-3 Cancer"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "effectiveDateTime": "2026-02-04T10:00:00-06:00",
+        "performer": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          }
+        ],
+        "specimen": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000006"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "urn:oid:2.16.840.1.113883.6.43.1",
+              "code": "8500/3",
+              "display": "Infiltrating duct carcinoma, NOS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000011",
+      "resource": {
+        "resourceType": "Observation",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-observation"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic Size Tumor</div>"
+        },
+        "identifier": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.19.5.99999.20",
+            "value": "SYN-OBS-q2"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/us/cancer-reporting/CodeSystem/us-pathology-codesystem",
+                "code": "QUESTION"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "21889-1",
+              "display": "Size Tumor"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000002"
+        },
+        "effectiveDateTime": "2026-02-04T10:00:00-06:00",
+        "performer": [
+          {
+            "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000004"
+          }
+        ],
+        "specimen": {
+          "reference": "urn:uuid:9b2e4d7a-3c1f-4e58-8d20-000000000006"
+        },
+        "valueQuantity": {
+          "value": 1.8,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "fhir_version": "4.0.1",
+  "validator": {
+    "name": "HL7 FHIR Validator (validator_cli.jar)",
+    "version": "7.0.10",
+    "url": "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/7.0.10/validator_cli.jar",
+    "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37",
+    "minimum_java": 17
+  },
+  "ig": {
+    "package_id": "hl7.fhir.us.cancer-reporting",
+    "title": "HL7 Cancer Pathology Data Sharing",
+    "default_version": "1.0.1",
+    "versions": {
+      "1.0.1": {
+        "label": "STU 1.0.1 (trial use, published 2024-04-16)",
+        "url": "https://packages.fhir.org/hl7.fhir.us.cancer-reporting/1.0.1",
+        "sha256": "0364985d3912cdfe2472b1d3bc3b322778f404e99b0a3e8cbd7967db79d04e19",
+        "dependencies": {
+          "hl7.fhir.r4.core": "4.0.1",
+          "hl7.terminology.r4": "5.3.0",
+          "hl7.fhir.uv.extensions.r4": "1.0.0",
+          "hl7.fhir.us.core": "5.0.1",
+          "hl7.fhir.us.medmorph": "1.0.0"
+        },
+        "default_profile": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle",
+        "profiles": {
+          "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle": "US Pathology Exchange Bundle",
+          "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-reporting-bundle": "US Pathology Cancer Registry Reporting Bundle",
+          "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-content-bundle": "US Pathology Cancer Registry Content Bundle"
+        },
+        "coverage_notices": [
+          "IG 1.0.1 has no single top-level bundle. Inputs are checked against the US Pathology Exchange Bundle unless Bundle.meta.profile declares the Reporting Bundle or Content Bundle."
+        ]
+      },
+      "2.0.0": {
+        "label": "STU 2 (trial use, published 2025-10-03)",
+        "url": "https://packages.fhir.org/hl7.fhir.us.cancer-reporting/2.0.0",
+        "sha256": "3311c3f18ed9d0e127990fa2bc6a30692ce6e1ae36930a48b5fcb0b6228aa3cf",
+        "dependencies": {
+          "hl7.fhir.r4.core": "4.0.1",
+          "hl7.terminology.r4": "6.5.0",
+          "hl7.fhir.uv.extensions.r4": "5.2.0",
+          "hl7.fhir.us.core": "6.1.0"
+        },
+        "default_profile": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle",
+        "profiles": {
+          "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-bundle": "US Pathology Bundle"
+        },
+        "coverage_notices": []
+      }
+    }
+  },
+  "suppressed_message_ids": [
+    "VALIDATION_VAL_PROFILE_SIGNPOST",
+    "VALIDATION_VAL_PROFILE_SIGNPOST_BASE",
+    "VALIDATION_VAL_PROFILE_SIGNPOST_BUNDLE_PARAM",
+    "VALIDATION_VAL_PROFILE_SIGNPOST_DEP",
+    "VALIDATION_VAL_PROFILE_SIGNPOST_GLOBAL",
+    "VALIDATION_VAL_PROFILE_SIGNPOST_META",
+    "VALIDATION_VAL_PROFILE_SIGNPOST_OBS"
+  ],
+  "coverage_notices": {
+    "engine": "Conformance verdicts come from the {validator_name} {validator_version}, run against {package_id}#{ig_version}.",
+    "terminology_offline": "No terminology server was used. Code-system and value-set checks that need a server (LOINC, SNOMED CT, UCUM, VSAC and other external value sets) were not performed; the validator reports them as warnings. Use --tx <url> to check them.",
+    "terminology_online": "Terminology was checked against {tx}. Codes were sent to that server.",
+    "references": "References between Bundle entries are resolved. References outside the Bundle are not fetched."
+  }
+}

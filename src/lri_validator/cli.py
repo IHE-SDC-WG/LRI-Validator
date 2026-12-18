@@ -6,6 +6,9 @@ import sys
 from pathlib import Path
 
 from .content_rules import validate_content
+from .fhir import DEFAULT_IG_VERSION, IG_VERSIONS, EngineUnavailable, looks_like_fhir, validate_fhir_many
+from .fhir.engine import BatchEngine
+from .fhir.packages import fetch as fetch_packages, find_java, ig_release
 from .seer import DiskCache, MemoryCache, UrllibTransport, load_api_key
 from .validator import UnsupportedInputError, validate_message
 
@@ -19,10 +22,14 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _text(report: object) -> str:
+def _text(report: object, label: str = "NAACCR LRI", *, show_profile: bool = False) -> str:
     lines = [
-        f"NAACCR LRI: {'PASS' if report.valid else 'FAIL'}",
+        f"{label}: {'PASS' if report.valid else 'FAIL'}",
         f"Style: {report.detected_report_style}",
+    ]
+    if show_profile:
+        lines.append(f"Profile: {report.profile}")
+    lines += [
         f"Findings: {report.counts['error']} error(s), {report.counts['warning']} warning(s), {report.counts['information']} information notice(s)",
     ]
     for finding in report.findings:
@@ -91,6 +98,131 @@ def main(argv: list[str] | None = None) -> int:
             output += "\n\n" + _content_text(content_report)
         print(output)
     return 0 if report.valid and (content_report is None or content_report.valid) else 1
+
+
+SDC_SUFFIXES = (".json", ".xml", ".hl7", ".er7", ".txt")
+
+
+def _sdc_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="sdc-validate",
+        description=(
+            "Validate HL7 v2 LRI messages and FHIR Cancer Pathology Data Sharing resources. "
+            "Run `sdc-validate fetch` once before validating FHIR."
+        ),
+        epilog="Subcommands: `sdc-validate fetch` downloads the FHIR validator and IG packages.",
+    )
+    parser.add_argument("paths", nargs="+", help="Files or directories to validate, or - for standard input")
+    parser.add_argument("--format", choices=("text", "json"), default="text")
+    parser.add_argument("--ig-version", choices=IG_VERSIONS, default=DEFAULT_IG_VERSION, help="FHIR IG version (default %(default)s)")
+    parser.add_argument("--tx", metavar="URL", help="Terminology server for FHIR code checks; sends codes to that server")
+    parser.add_argument("--engine", choices=("batch",), default="batch", help="FHIR engine backend (default %(default)s)")
+    return parser
+
+
+def _fetch_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="sdc-validate fetch", description="Download and verify the FHIR validator and IG packages.")
+    parser.add_argument("--ig-version", choices=IG_VERSIONS, action="append", help="Fetch only this IG version (repeatable)")
+    return parser
+
+
+def _expand(paths: list[str]) -> list[str]:
+    expanded: list[str] = []
+    for path in paths:
+        candidate = Path(path)
+        if path != "-" and candidate.is_dir():
+            expanded.extend(
+                str(child) for child in sorted(candidate.rglob("*"))
+                if child.is_file() and child.suffix.lower() in SDC_SUFFIXES
+            )
+        else:
+            expanded.append(path)
+    return expanded
+
+
+def _sdc_fetch(argv: list[str]) -> int:
+    args = _fetch_parser().parse_args(argv)
+    versions = tuple(args.ig_version or IG_VERSIONS)
+    try:
+        layout = fetch_packages(versions)
+        engine = BatchEngine(layout, java=find_java())
+        for version in versions:
+            release = ig_release(version)
+            print(f"Caching dependencies for {release.ruleset_version} ...")
+            engine.prime(release)
+    except (OSError, EngineUnavailable) as exc:
+        print(f"sdc-validate fetch: {exc}", file=sys.stderr)
+        return 2
+    print(f"FHIR validator ready in {layout.root}")
+    return 0
+
+
+def sdc_main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["fetch"]:
+        return _sdc_fetch(argv[1:])
+    args = _sdc_parser().parse_args(argv)
+    paths = _expand(args.paths)
+    if not paths:
+        print("sdc-validate: no files to validate", file=sys.stderr)
+        return 2
+    reports: dict[int, object] = {}
+    errors: dict[int, str] = {}
+    labels: dict[int, str] = {}
+    fhir: list[tuple[int, str]] = []
+    for index, path in enumerate(paths):
+        try:
+            value = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError) as exc:
+            errors[index] = str(exc)
+            continue
+        if looks_like_fhir(value):
+            fhir.append((index, value))
+            continue
+        try:
+            reports[index] = validate_message(value)
+            labels[index] = "NAACCR LRI"
+        except UnsupportedInputError as exc:
+            errors[index] = str(exc)
+    if fhir:
+        try:
+            fhir_reports = validate_fhir_many([value for _, value in fhir], ig_version=args.ig_version, tx=args.tx)
+        except (EngineUnavailable, UnsupportedInputError) as exc:
+            for index, _ in fhir:
+                errors[index] = f"FHIR validation unavailable: {exc}"
+        else:
+            for (index, _), report in zip(fhir, fhir_reports):
+                reports[index] = report
+                labels[index] = f"FHIR {report.ruleset_version}"
+    for index in sorted(errors):
+        print(f"sdc-validate: {paths[index]}: {errors[index]}", file=sys.stderr)
+    single = len(paths) == 1
+    if args.format == "json":
+        if single:
+            if 0 in reports:
+                print(json.dumps(reports[0].to_dict(), indent=2, ensure_ascii=False))
+        else:
+            results = []
+            for index, path in enumerate(paths):
+                entry: dict[str, object] = {"path": path}
+                if index in reports:
+                    entry["report"] = reports[index].to_dict()
+                else:
+                    entry["error"] = errors[index]
+                results.append(entry)
+            print(json.dumps({"results": results}, indent=2, ensure_ascii=False))
+    else:
+        blocks = []
+        for index, path in enumerate(paths):
+            if index not in reports:
+                continue
+            block = _text(reports[index], labels[index], show_profile=labels[index] != "NAACCR LRI")
+            blocks.append(block if single else f"== {path}\n{block}")
+        if blocks:
+            print("\n\n".join(blocks))
+    if errors:
+        return 2
+    return 0 if all(report.valid for report in reports.values()) else 1
 
 
 if __name__ == "__main__":

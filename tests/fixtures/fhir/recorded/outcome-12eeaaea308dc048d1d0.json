@@ -1,0 +1,1089 @@
+{
+  "issue": [
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle|1.0.1"
+      },
+      "expression": [
+        "Bundle"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 1
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 2
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "This element does not match any known slice defined in the profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle|1.0.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      "expression": [
+        "Bundle.entry[1]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 45
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 6
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Details_for__matching_against_Profile_"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "This element does not match any known slice defined in the profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle|1.0.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      "expression": [
+        "Bundle.entry[5]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 299
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 6
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Details_for__matching_against_Profile_"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "This element does not match any known slice defined in the profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle|1.0.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      "expression": [
+        "Bundle.entry[6]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 335
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 6
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Details_for__matching_against_Profile_"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "This element does not match any known slice defined in the profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle|1.0.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      "expression": [
+        "Bundle.entry[7]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 379
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 6
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Details_for__matching_against_Profile_"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "structure",
+      "details": {
+        "text": "Slice 'Bundle.entry:diagnosticreport': a matching slice is required, but not found (from http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-exchange-bundle|1.0.1). Note that other slices are allowed in addition to this required slice"
+      },
+      "expression": [
+        "Bundle"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 1
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 2
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Validation_VAL_Profile_Minimum_SLICE"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|5.0.1"
+      },
+      "expression": [
+        "Bundle.entry[0].resource/*Patient/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 12
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[0].resource/*Patient/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 12
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|5.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|5.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[0].resource/*Patient/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 12
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/Patient|4.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/DiagnosticReport|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[1].resource/*DiagnosticReport/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 47
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|5.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "invalid",
+      "details": {
+        "text": "Not a valid date/time format: '2026-02-30'"
+      },
+      "expression": [
+        "Bundle.entry[1].resource/*DiagnosticReport/null*/.effective.ofType(dateTime)"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 93
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 42
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Type_Specific_Checks_DT_DateTime_Valid"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|5.0.1"
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-diagnostic-report|1.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[1].resource/*DiagnosticReport/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 47
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-specimen|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "This element does not match any known slice defined in the profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-diagnostic-report|1.0.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      "expression": [
+        "Bundle.entry[1].resource.category[0]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 71
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 12
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Details_for__matching_against_Profile_"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-diagnostic-report|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "code-invalid",
+      "details": {
+        "text": "Could not confirm that the codes provided are from the extensible value set http://hl7.org/fhir/us/core/ValueSet/us-core-diagnosticreport-report-and-note-codes because there is no terminology service"
+      },
+      "expression": [
+        "Bundle.entry[1].resource.code"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 81
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 10
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "TerminologyEngine"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "TERMINOLOGY_TX_NOSVC_BOUND_EXT"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-specimen|1.0.1"
+      },
+      "expression": [
+        "Bundle.entry[2].resource/*Specimen/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 123
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-diagnostic-report|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[2].resource/*Specimen/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 123
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-specimen|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-specimen|1.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[2].resource/*Specimen/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 123
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/Specimen|4.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1"
+      },
+      "expression": [
+        "Bundle.entry[3].resource/*ServiceRequest/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 200
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-specimen|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "This element does not match any known slice defined in the profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1 (this may not be a problem, but you should check that it's not intended to match a slice)"
+      },
+      "expression": [
+        "Bundle.entry[3].resource/*ServiceRequest/null*/.category[0]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 220
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 12
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Details_for__matching_against_Profile_"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "code-invalid",
+      "details": {
+        "text": "Could not confirm that the codes provided are from the extensible value set http://hl7.org/fhir/us/core/ValueSet/us-core-procedure-code because there is no terminology service"
+      },
+      "expression": [
+        "Bundle.entry[3].resource/*ServiceRequest/null*/.code"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 230
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 10
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "TerminologyEngine"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "TERMINOLOGY_TX_NOSVC_BOUND_EXT"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[3].resource/*ServiceRequest/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 200
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[3].resource/*ServiceRequest/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 200
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/ServiceRequest|4.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+      },
+      "expression": [
+        "Bundle.entry[4].resource/*PractitionerRole/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 259
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-service-request|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "code-invalid",
+      "details": {
+        "text": "Could not confirm that the codes provided are from the required value set http://hl7.org/fhir/us/cancer-reporting/ValueSet/us-pathology-provider-types because there is no terminology service"
+      },
+      "expression": [
+        "Bundle.entry[4].resource/*PractitionerRole/null*/.code[0]"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 277
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 12
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "TerminologyEngine"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "TERMINOLOGY_TX_NOSVC_BOUND_REQ"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|5.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[4].resource/*PractitionerRole/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 259
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[4].resource/*PractitionerRole/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 259
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/PractitionerRole|4.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[5].resource/*Practitioner/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 301
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|5.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[5].resource/*Practitioner/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 301
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/Practitioner|4.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/Organization|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[6].resource/*Organization/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 337
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|5.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|5.0.1 (per meta)"
+      },
+      "expression": [
+        "Bundle.entry[6].resource/*Organization/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 337
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/StructureDefinition/Organization|4.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "not-found",
+      "details": {
+        "text": "The System URI could not be determined for the code 'MN' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|5.0.1': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found"
+      },
+      "expression": [
+        "Bundle.entry[6].resource/*Organization/null*/.address[0].state"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 368
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 26
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "TerminologyEngine"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|5.0.1"
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "code-invalid",
+      "details": {
+        "text": "The value provided ('MN') is not in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|5.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MN' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|5.0.1': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)"
+      },
+      "expression": [
+        "Bundle.entry[6].resource/*Organization/null*/.address[0].state"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 368
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 26
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "TerminologyEngine"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "Terminology_TX_NoValid_17"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|5.0.1"
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "informational",
+      "details": {
+        "text": "Validate resource against profile http://hl7.org/fhir/StructureDefinition/Observation|4.0.1"
+      },
+      "expression": [
+        "Bundle.entry[7].resource/*Observation/null*/"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 381
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 8
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "InstanceValidator"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "VALIDATION_VAL_PROFILE_SIGNPOST"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|5.0.1"
+        }
+      ],
+      "severity": "information"
+    },
+    {
+      "code": "not-found",
+      "details": {
+        "text": "A definition for CodeSystem 'urn:oid:2.16.840.1.113883.6.43.1' could not be found, so the code cannot be validated"
+      },
+      "expression": [
+        "Bundle.entry[7].resource/*Observation/null*/.value.ofType(CodeableConcept).coding[0].system"
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 411
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 10
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString": "TerminologyEngine"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode": "UNKNOWN_CODESYSTEM"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString": "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-related-practitioner-role|1.0.1"
+        }
+      ],
+      "severity": "warning"
+    }
+  ],
+  "resourceType": "OperationOutcome"
+}
