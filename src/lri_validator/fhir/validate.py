@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import re
+import xml.etree.ElementTree as ElementTree
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -14,9 +14,7 @@ from .outcome import map_outcome
 from .packages import CATALOG, VALIDATOR, IgRelease, ig_release
 
 
-_XML_ROOT = re.compile(r"<(?:[A-Za-z_][\w.-]*:)?([A-Za-z]+)[\s/>]")
-_XML_PROFILE = re.compile(r"<(?:[A-Za-z_][\w.-]*:)?profile\s+value=\"([^\"]+)\"")
-_XML_DECLARATION = re.compile(r"\A(?:<\?.*?\?>|<!--.*?-->|\s)*", re.DOTALL)
+_XML_CHUNK = 64 * 1024
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,10 +53,50 @@ def inspect_input(text: str) -> FhirInput:
         bundle_type = data.get("type") if resource_type == "Bundle" and isinstance(data.get("type"), str) else None
         return FhirInput(text, "json", resource_type, bundle_type, tuple(str(p) for p in profiles))
     if stripped.startswith("<"):
-        body = stripped[_XML_DECLARATION.match(stripped).end():]
-        root = _XML_ROOT.match(body)
-        return FhirInput(text, "xml", root.group(1) if root else None, None, tuple(_XML_PROFILE.findall(body)))
+        resource_type, profiles = _inspect_xml(stripped)
+        return FhirInput(text, "xml", resource_type, None, profiles)
     raise UnsupportedInputError("Input is neither FHIR JSON nor FHIR XML.")
+
+
+def _local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def _inspect_xml(text: str) -> tuple[str | None, tuple[str, ...]]:
+    """Return the root element name and the root resource's own ``meta.profile`` values.
+
+    Parses only as far as the root's ``meta``; profiles of nested resources are
+    never read. Malformed XML yields no profiles, like malformed JSON.
+    """
+    parser = ElementTree.XMLPullParser(events=("start", "end"))
+    root: str | None = None
+    profiles: list[str] = []
+    depth = 0
+    in_meta = False
+    try:
+        for offset in range(0, len(text), _XML_CHUNK):
+            parser.feed(text[offset:offset + _XML_CHUNK])
+            for event, element in parser.read_events():
+                name = _local_name(element.tag)
+                if event == "end":
+                    depth -= 1
+                    if in_meta and depth == 1:
+                        return root, tuple(profiles)
+                    continue
+                depth += 1
+                if depth == 1:
+                    root = name
+                elif depth == 2:
+                    if name == "meta":
+                        in_meta = True
+                    elif name != "id":
+                        return root, ()
+                elif depth == 3 and in_meta and name == "profile" and element.get("value"):
+                    profiles.append(element.get("value", ""))
+        parser.close()
+    except ElementTree.ParseError:
+        return root, ()
+    return root, ()
 
 
 def select_profile(release: IgRelease, declared: Sequence[str]) -> str:

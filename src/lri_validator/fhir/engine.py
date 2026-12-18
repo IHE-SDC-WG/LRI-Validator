@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import socket
 import subprocess
@@ -57,11 +58,20 @@ def engine_arguments(layout: Layout, release: IgRelease, tx: str | None, *, offl
 
 
 def java_command(java: str, layout: Layout) -> list[str]:
-    return [java, f"-Duser.home={layout.java_home}", "-Djava.awt.headless=true", "-jar", str(layout.jar)]
+    """Launch the jar with a fixed locale so finding messages do not follow the host's language."""
+    return [
+        java, f"-Duser.home={layout.java_home}", "-Djava.awt.headless=true",
+        "-Duser.language=en", "-Duser.country=US", "-jar", str(layout.jar),
+    ]
+
+
+_STACK_FRAME = re.compile(r"^\s+(?:at \S|\.\.\. \d+ (?:more|common frames omitted))")
 
 
 def _tail(text: str, lines: int = 15) -> str:
-    return "\n".join(text.strip().splitlines()[-lines:])
+    """Return the last ``lines`` lines of output, without Java stack frames."""
+    kept = [line for line in text.strip().splitlines() if not _STACK_FRAME.match(line)]
+    return "\n".join(kept[-lines:])
 
 
 class BatchEngine:
@@ -121,7 +131,8 @@ class BatchEngine:
                 raise EngineUnavailable(f"The FHIR validator could not be launched: {exc}") from exc
             if not output.is_file():
                 raise EngineUnavailable(
-                    f"The FHIR validator exited with status {result.returncode} without a result.\n"
+                    f"The FHIR validator exited with status {result.returncode} without a result. "
+                    "If its dependency cache was never primed, run `sdc-validate fetch`.\n"
                     + _tail(result.stdout + "\n" + result.stderr)
                 )
             try:

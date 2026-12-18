@@ -99,3 +99,42 @@ def test_non_fhir_input_is_unsupported() -> None:
 def test_unknown_ig_version() -> None:
     with pytest.raises(ValueError, match="Unsupported IG version"):
         validate_fhir("{}", ig_version="9.9.9", engine=FhirFixtureEngine())
+
+
+CONTENT = "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-content-bundle"
+REPORTING = "http://hl7.org/fhir/us/cancer-reporting/StructureDefinition/us-pathology-reporting-bundle"
+
+
+def _xml_bundle(root_meta: str) -> str:
+    return (
+        f"<Bundle xmlns='http://hl7.org/fhir'><id value='b'/>{root_meta}<type value='collection'/>"
+        f"<entry><resource><Bundle><meta><profile value='{CONTENT}'/></meta></Bundle></resource></entry></Bundle>"
+    )
+
+
+@pytest.mark.parametrize("meta", [
+    f"<meta><profile value='{REPORTING}'/></meta>",
+    f'<meta>\n  <profile   value = "{REPORTING}" />\n</meta>',
+    f"<fhir:meta xmlns:fhir='http://hl7.org/fhir'><fhir:profile value='{REPORTING}'/></fhir:meta>",
+])
+def test_xml_profile_comes_from_root_meta_only(meta: str) -> None:
+    item = inspect_input(_xml_bundle(meta))
+    assert (item.resource_type, item.declared_profiles) == ("Bundle", (REPORTING,))
+    assert select_profile(ig_release("1.0.1"), item.declared_profiles) == REPORTING
+
+
+def test_xml_without_root_profile_matches_json_default() -> None:
+    release = ig_release("1.0.1")
+    xml = inspect_input(_xml_bundle(""))
+    json_item = inspect_input(
+        '{"resourceType": "Bundle", "type": "collection", "entry": [{"resource": '
+        f'{{"resourceType": "Bundle", "meta": {{"profile": ["{CONTENT}"]}}}}}}]}}'
+    )
+    assert xml.declared_profiles == json_item.declared_profiles == ()
+    assert select_profile(release, xml.declared_profiles) == select_profile(release, json_item.declared_profiles) == release.default_profile
+
+
+def test_malformed_xml_still_goes_to_engine() -> None:
+    item = inspect_input(f"<Bundle xmlns='http://hl7.org/fhir'><meta><profile value='{REPORTING}'>")
+    assert (item.format, item.resource_type, item.declared_profiles) == ("xml", "Bundle", ())
+    assert inspect_input("<not xml").declared_profiles == ()

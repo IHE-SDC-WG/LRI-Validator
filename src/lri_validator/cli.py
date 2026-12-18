@@ -163,8 +163,9 @@ def _sdc_fetch(argv: list[str]) -> int:
     args = _fetch_parser().parse_args(argv)
     versions = tuple(args.ig_version or IG_VERSIONS)
     try:
+        java = find_java()
         layout = fetch_packages(versions)
-        engine = BatchEngine(layout, java=find_java())
+        engine = BatchEngine(layout, java=java)
         for version in versions:
             release = ig_release(version)
             print(f"Caching dependencies for {release.ruleset_version} ...")
@@ -255,7 +256,7 @@ def sdc_main(argv: list[str] | None = None) -> int:
                 labels[index] = f"FHIR {report.ruleset_version}"
     for index in sorted(errors):
         print(f"sdc-validate: {paths[index]}: {errors[index]}", file=sys.stderr)
-    single = len(paths) == 1
+    single = len(args.paths) == 1 and (args.paths[0] == "-" or not Path(args.paths[0]).is_dir())
     if args.format == "json":
         if single:
             if 0 in reports:
