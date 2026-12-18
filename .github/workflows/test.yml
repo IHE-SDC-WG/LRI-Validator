@@ -27,3 +27,35 @@ jobs:
 
       - name: Check build artifact is up to date
         run: git diff --exit-code
+
+  fhir-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: uv sync --extra test --frozen
+
+      - name: Cache FHIR validator and IG packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lri-validator/fhir
+          key: fhir-${{ hashFiles('src/lri_validator/fhir/catalog.json') }}
+
+      - name: Fetch FHIR validator and IG packages
+        run: uv run sdc-validate fetch
+
+      - name: Run FHIR engine tests
+        env:
+          SDC_REQUIRE_FHIR_ENGINE: '1'
+        run: uv run pytest -m fhir_engine

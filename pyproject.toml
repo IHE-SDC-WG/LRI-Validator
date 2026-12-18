@@ -15,6 +15,7 @@ test = ["pytest>=8,<9"]
 
 [project.scripts]
 lri-validate = "lri_validator.cli:main"
+sdc-validate = "lri_validator.cli:sdc_main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lri_validator"]
@@ -22,3 +23,6 @@ packages = ["src/lri_validator"]
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
+markers = [
+    "fhir_engine: runs the real HL7 FHIR Validator; needs Java 17+ and `sdc-validate fetch`",
+]

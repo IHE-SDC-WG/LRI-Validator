@@ -1,0 +1,14 @@
+[
+  {"name":"missing-diagnostic-report","base":"1.0.1/exchange-bundle.json","operations":[{"op":"remove","path":"/entry/1"}],"expected":["Validation_VAL_Profile_Minimum_SLICE"]},
+  {"name":"wrong-bundle-type","base":"1.0.1/exchange-bundle.json","operations":[{"op":"replace","path":"/type","value":"collection"}],"expected":["_DT_Fixed_Wrong","http://hl7.org/fhir/StructureDefinition/Bundle#bdl-3"]},
+  {"name":"missing-accession","base":"1.0.1/exchange-bundle.json","operations":[{"op":"remove","path":"/entry/2/resource/accessionIdentifier"}],"expected":["Validation_VAL_Profile_Minimum"]},
+  {"name":"invalid-report-status","base":"1.0.1/exchange-bundle.json","operations":[{"op":"replace","path":"/entry/1/resource/status","value":"done"}],"expected":["Terminology_TX_NoValid_16"]},
+  {"name":"invalid-date","base":"1.0.1/exchange-bundle.json","operations":[{"op":"replace","path":"/entry/1/resource/effectiveDateTime","value":"2026-02-30"}],"expected":["Type_Specific_Checks_DT_DateTime_Valid"]},
+  {"name":"malformed-json","base":"1.0.1/exchange-bundle.json","operations":[{"op":"text","old":"\"resourceType\": \"Bundle\",","new":"\"resourceType\": \"Bundle\""}],"expected":["invalid"]},
+  {"name":"missing-message-header","base":"1.0.1/reporting-bundle.json","operations":[{"op":"remove","path":"/entry/0"}],"expected":["Validation_VAL_Profile_Minimum_SLICE"]},
+  {"name":"composition-not-first","base":"2.0.0/pathology-bundle.json","operations":[{"op":"move","from":"/entry/0","path":"/entry/-"}],"expected":["Bundle_BUNDLE_Entry_Document","http://hl7.org/fhir/StructureDefinition/Bundle#bdl-11"]},
+  {"name":"missing-presented-form","base":"2.0.0/pathology-bundle.json","operations":[{"op":"remove","path":"/entry/7/resource/presentedForm"}],"expected":["Validation_VAL_Profile_Minimum"]},
+  {"name":"missing-form-category","base":"2.0.0/pathology-bundle.json","operations":[{"op":"remove","path":"/entry/9/resource/category"}],"expected":["Validation_VAL_Profile_Minimum_SLICE"]},
+  {"name":"missing-document-timestamp","base":"2.0.0/pathology-bundle.json","operations":[{"op":"remove","path":"/timestamp"}],"expected":["http://hl7.org/fhir/StructureDefinition/Bundle#bdl-10"]},
+  {"name":"empty-section","base":"2.0.0/pathology-bundle.json","operations":[{"op":"remove","path":"/entry/0/resource/section/0/entry"}],"expected":["Validation_VAL_Profile_Minimum"]}
+]
