@@ -91,6 +91,23 @@ def test_directory_and_mixed_formats(fixture_engine: FhirFixtureEngine, tmp_path
     assert f"== {tmp_path / 'c.hl7'}\nNAACCR LRI: PASS" in text
 
 
+def test_one_file_directory_keeps_multi_shape(fixture_engine: FhirFixtureEngine, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    (tmp_path / "a.json").write_text((FHIR_VALID / "1.0.1" / "exchange-bundle.json").read_text())
+    assert cli.sdc_main([str(tmp_path), "--format", "json"]) == 0
+    results = json.loads(capsys.readouterr().out)["results"]
+    assert [Path(item["path"]).name for item in results] == ["a.json"]
+    assert cli.sdc_main([str(tmp_path)]) == 0
+    assert capsys.readouterr().out.startswith(f"== {tmp_path / 'a.json'}\n")
+
+
+def test_fetch_checks_java_before_downloading(tmp_path: Path) -> None:
+    result = run("sdc_main", "fetch", env={"XDG_CACHE_HOME": str(tmp_path), "PATH": str(tmp_path / "empty"), "JAVA_HOME": ""})
+    assert result.returncode == 2
+    assert "Java 17 or later" in result.stderr
+    assert "Downloaded" not in result.stdout
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_unreadable_file_reported_in_multi_json(fixture_engine: FhirFixtureEngine, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     good = FHIR_VALID / "1.0.1" / "exchange-bundle.json"
     assert cli.sdc_main([str(good), str(tmp_path / "missing.json"), "--format", "json"]) == 2

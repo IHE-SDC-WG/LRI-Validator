@@ -23,7 +23,10 @@ args = sys.argv[1:]
 with open(os.environ["FAKE_JAVA_LOG"], "a") as log:
     log.write(json.dumps(args) + "\\n")
 if os.environ.get("FAKE_JAVA_FAIL"):
-    print("boom", file=sys.stderr)
+    print('Exception in thread "main" java.lang.Error: package hl7.terminology#5.0.0 not found', file=sys.stderr)
+    for frame in range(20):
+        print(f"\tat org.hl7.fhir.Loader.load{{frame}}(Loader.java:{{frame}})", file=sys.stderr)
+    print("\t... 7 more", file=sys.stderr)
     sys.exit(3)
 output = args[args.index("-output") + 1]
 files = args[args.index("-output") + 2:]
@@ -67,7 +70,9 @@ def test_batch_engine_one_launch_per_profile(fake_layout) -> None:  # type: igno
     launches = [json.loads(line) for line in log.read_text().splitlines()]
     assert len(launches) == 2
     first = launches[0]
-    assert first[:2] == [f"-Duser.home={layout.java_home}", "-Djava.awt.headless=true"]
+    assert first[:4] == [
+        f"-Duser.home={layout.java_home}", "-Djava.awt.headless=true", "-Duser.language=en", "-Duser.country=US",
+    ]
     assert first[first.index("-jar") + 1] == str(layout.jar)
     assert first[first.index("-ig") + 1] == str(layout.ig_package(release))
     assert first[first.index("-version") + 1] == "4.0.1"
@@ -87,8 +92,12 @@ def test_batch_engine_tx_allows_network(fake_layout) -> None:  # type: ignore[no
 def test_batch_engine_failure_is_unavailable(fake_layout, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
     layout, java, _ = fake_layout
     monkeypatch.setenv("FAKE_JAVA_FAIL", "1")
-    with pytest.raises(EngineUnavailable, match="status 3"):
+    with pytest.raises(EngineUnavailable, match="status 3") as error:
         BatchEngine(layout, java=java).validate([EngineInput("{}", "json", "http://p/a")], release=ig_release("1.0.1"), tx=None)
+    message = str(error.value)
+    assert "package hl7.terminology#5.0.0 not found" in message
+    assert "sdc-validate fetch" in message
+    assert "\tat " not in message and "more" not in message
 
 
 def test_missing_jar_is_unavailable(tmp_path: Path) -> None:
