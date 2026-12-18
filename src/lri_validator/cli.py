@@ -186,32 +186,40 @@ def _sdc_serve(argv: list[str]) -> int:
 
     args = _serve_parser().parse_args(argv)
     validator = WarmValidator(ig_release(args.ig_version), tx=args.tx)
-    started = time.monotonic()
-    print(f"Starting FHIR validator for {validator.release.ruleset_version} ...", flush=True)
+    server = None
+    status = 0
+    previous = signal.signal(signal.SIGTERM, _interrupt)
     try:
+        started = time.monotonic()
+        print(f"Starting FHIR validator for {validator.release.ruleset_version} ...", flush=True)
         validator.start()
-    except EngineUnavailable as exc:
-        print(f"sdc-validate serve: {exc}", file=sys.stderr)
-        return 2
-    signal.signal(signal.SIGTERM, _interrupt)
-    try:
-        server = ValidationServer(args.port, engine=validator.engine(), ig_version=args.ig_version, tx=args.tx)
-    except OSError as exc:
-        validator.stop()
-        print(f"sdc-validate serve: cannot listen on 127.0.0.1:{args.port}: {exc}", file=sys.stderr)
-        return 2
-    write_state(validator)
-    print(f"FHIR validator ready in {time.monotonic() - started:.1f}s (log: {validator.log_path})")
-    print(f"Listening on http://127.0.0.1:{server.server_port}/validate; `sdc-validate --engine warm` also uses this validator.", flush=True)
-    try:
+        try:
+            server = ValidationServer(args.port, engine=validator.engine(), ig_version=args.ig_version, tx=args.tx)
+        except OSError as exc:
+            print(f"sdc-validate serve: cannot listen on 127.0.0.1:{args.port}: {exc}", file=sys.stderr)
+            return 2
+        write_state(validator)
+        print(f"FHIR validator ready in {time.monotonic() - started:.1f}s (log: {validator.log_path})")
+        print(f"Listening on http://127.0.0.1:{server.server_port}/validate; `sdc-validate --engine warm` also uses this validator.", flush=True)
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    except EngineUnavailable as exc:
+        print(f"sdc-validate serve: {exc}", file=sys.stderr)
+        status = 2
+    except OSError as exc:
+        print(f"sdc-validate serve: {exc}", file=sys.stderr)
+        status = 2
     finally:
-        server.server_close()
-        clear_state(validator)
-        validator.stop()
-    return 0
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        try:
+            if server is not None:
+                server.server_close()
+            clear_state(validator)
+            validator.stop()
+        finally:
+            signal.signal(signal.SIGTERM, previous)
+    return status
 
 
 def sdc_main(argv: list[str] | None = None) -> int:

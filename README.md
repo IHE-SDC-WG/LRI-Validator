@@ -130,7 +130,7 @@ curl -s -X POST --data-binary @tests/fixtures/fhir/valid/1.0.1/exchange-bundle.j
 uv run sdc-validate --engine warm tests/fixtures/fhir/valid/1.0.1
 ```
 
-`serve` starts the official validator's built-in server on a random loopback port, then listens on `127.0.0.1:<port>` (default `8780`). `POST /validate` takes one HL7 v2 message or FHIR resource as the request body and returns the same JSON report as `--format json`. It responds `400` for unreadable or unsupported input and `503` when the FHIR engine is unavailable. Requests after startup take tens of milliseconds. `sdc-validate --engine warm` finds the running validator through `warm.json` in the cache directory and confirms its identity with a per-start nonce. Stop the server with `Ctrl-C`. Both servers listen on loopback only; other users on the same machine can reach them.
+`serve` starts the official validator's built-in server on a random loopback port, then listens on `127.0.0.1:<port>` (default `8780`). `POST /validate` takes one HL7 v2 message or FHIR resource as the request body and returns the same JSON report as `--format json`. It responds `400` for unreadable or unsupported input and `503` when the FHIR engine is unavailable. FHIR requests run one at a time; a client that stalls for 30 seconds is disconnected without blocking other requests. Requests after startup take tens of milliseconds. `sdc-validate --engine warm` finds the running validator through `warm.json` in the cache directory and confirms its identity with a per-start nonce. Stop the server with `Ctrl-C`. Both servers listen on loopback only; other users on the same machine can reach them.
 
 `lri-validate` is unchanged and does not validate FHIR. The single-file HTML page does not validate FHIR either.
 

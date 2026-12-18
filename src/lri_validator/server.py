@@ -3,13 +3,15 @@
 ``POST /validate`` takes one HL7 v2 message or FHIR resource as the request body
 and returns the same JSON report as ``sdc-validate --format json``. FHIR inputs
 go to a warm validator, so only the first start pays the engine's load time.
+Each connection gets its own thread; FHIR requests share the one validator
+through a lock, and a client that stalls is dropped after ``CLIENT_TIMEOUT``.
 """
 
 from __future__ import annotations
 
 import json
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from .fhir import EngineUnavailable, looks_like_fhir, validate_fhir
 from .fhir.engine import Engine
@@ -17,9 +19,12 @@ from .validator import UnsupportedInputError, validate_message
 
 
 MAX_BODY_BYTES = 50 * 1024 * 1024
+CLIENT_TIMEOUT = 30.0
 
 
-class ValidationServer(HTTPServer):
+class ValidationServer(ThreadingHTTPServer):
+    daemon_threads = True
+
     def __init__(self, port: int, *, engine: Engine, ig_version: str, tx: str | None) -> None:
         super().__init__(("127.0.0.1", port), ValidationHandler)
         self.engine = engine
@@ -40,6 +45,7 @@ class ValidationHandler(BaseHTTPRequestHandler):
     server: ValidationServer
     server_version = "sdc-validate"
     sys_version = ""
+    timeout = CLIENT_TIMEOUT
 
     def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - stdlib signature
         pass
@@ -67,11 +73,19 @@ class ValidationHandler(BaseHTTPRequestHandler):
         except ValueError:
             self._send(411, {"error": "Content-Length is required."})
             return
+        if length < 0:
+            self._send(400, {"error": "Content-Length must not be negative."})
+            return
         if length > MAX_BODY_BYTES:
             self._send(413, {"error": f"Request body exceeds {MAX_BODY_BYTES} bytes."})
             return
         try:
-            text = self.rfile.read(length).decode("utf-8-sig")
+            body = self.rfile.read(length)
+        except TimeoutError:
+            self.close_connection = True
+            return
+        try:
+            text = body.decode("utf-8-sig")
             self._send(200, self.server.validate(text))
         except (UnicodeError, UnsupportedInputError) as exc:
             self._send(400, {"error": str(exc)})

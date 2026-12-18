@@ -256,19 +256,28 @@ class WarmValidator:
         raise EngineUnavailable(f"The FHIR validator server did not start within {self.startup_timeout:.0f} seconds.")
 
     def stop(self) -> None:
+        """Stop this instance's server process.
+
+        ``/stop`` is sent only when the port echoes this instance's nonce, so a
+        server owned by someone else is never shut down; otherwise only the
+        child process is terminated.
+        """
         process, self.process = self.process, None
         if process is None or process.poll() is not None:
             return
-        try:
-            urllib.request.urlopen(urllib.request.Request(self.url + "/stop", data=b"", method="POST"), timeout=5).close()
-            process.wait(timeout=15)
-        except (OSError, subprocess.TimeoutExpired):
-            process.terminate()
+        if self.port is not None and _nonce_of(self.url, timeout=2) == self.nonce:
             try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+                urllib.request.urlopen(urllib.request.Request(self.url + "/stop", data=b"", method="POST"), timeout=5).close()
+                process.wait(timeout=15)
+                return
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        process.terminate()
+        try:
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
 
     def engine(self) -> "WarmEngine":
         return WarmEngine(self.url, self.nonce, ig_version=self.release.version, tx=self.tx)
