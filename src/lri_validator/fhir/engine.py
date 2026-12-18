@@ -1,22 +1,31 @@
 """Backends that run the official HL7 FHIR Validator.
 
 ``BatchEngine`` launches ``validator_cli.jar`` once per call, validating every
-input in that launch. Each backend returns one raw ``OperationOutcome`` per input,
-in input order; mapping to findings happens in :mod:`.outcome`.
+input in that launch. ``WarmEngine`` sends each input over loopback HTTP to a
+long-lived ``validator_cli.jar server`` process (:class:`WarmValidator`), so the
+startup cost is paid once. Each backend returns one raw ``OperationOutcome`` per
+input, in input order; mapping to findings happens in :mod:`.outcome`.
 """
 
 from __future__ import annotations
 
 import json
+import os
+import secrets
+import socket
 import subprocess
 import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, Protocol
 
 from .outcome import EXT_FILE, extension_value
-from .packages import CATALOG, EngineUnavailable, IgRelease, Layout, default_layout, find_java
+from .packages import CATALOG, VALIDATOR, EngineUnavailable, IgRelease, Layout, default_layout, find_java
 
 
 InputFormat = Literal["json", "xml"]
@@ -148,3 +157,200 @@ def split_outcomes(data: dict[str, object], paths: Sequence[str]) -> list[dict[s
             raise EngineUnavailable(f"The FHIR validator returned no result for {Path(path).name}.")
         outcomes.append(outcome)
     return outcomes
+
+
+NONCE_HEADER = "X-Validator-Nonce"
+MEDIA_TYPES = {"json": "application/fhir+json", "xml": "application/fhir+xml"}
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        return int(probe.getsockname()[1])
+
+
+def _nonce_of(url: str, timeout: float) -> str | None:
+    """Return the nonce a validator server echoes, or ``None`` when nothing answers."""
+    request = urllib.request.Request(url + "/version", method="GET")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.headers.get(NONCE_HEADER)
+    except urllib.error.HTTPError as exc:
+        return exc.headers.get(NONCE_HEADER)
+    except (OSError, ValueError):
+        return None
+
+
+class WarmValidator:
+    """A ``validator_cli.jar server`` process bound to loopback for one IG version.
+
+    The process loads the IG once. Its output goes to ``<cache>/serve.log``.
+    """
+
+    def __init__(
+        self,
+        release: IgRelease,
+        *,
+        tx: str | None = None,
+        layout: Layout | None = None,
+        java: str | None = None,
+        port: int | None = None,
+        startup_timeout: float = 300,
+    ) -> None:
+        self.release = release
+        self.tx = tx
+        self.layout = layout or default_layout()
+        self.java = java
+        self.port = port
+        self.startup_timeout = startup_timeout
+        self.nonce = secrets.token_hex(16)
+        self.process: subprocess.Popen[bytes] | None = None
+
+    @property
+    def url(self) -> str:
+        return f"http://127.0.0.1:{self.port}"
+
+    @property
+    def log_path(self) -> Path:
+        return self.layout.root / "serve.log"
+
+    def start(self) -> "WarmValidator":
+        self.layout.require(self.release)
+        java = self.java or find_java()
+        self.port = self.port or _free_port()
+        command = [
+            *java_command(java, self.layout), "server", str(self.port),
+            *engine_arguments(self.layout, self.release, self.tx, offline=True),
+            "-nonce", self.nonce,
+        ]
+        self.layout.root.mkdir(parents=True, exist_ok=True)
+        with self.log_path.open("wb") as log:
+            try:
+                self.process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            except OSError as exc:
+                raise EngineUnavailable(f"The FHIR validator server could not be launched: {exc}") from exc
+        deadline = time.monotonic() + self.startup_timeout
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+                tail = _tail(self.log_path.read_text(encoding="utf-8", errors="replace"))
+                raise EngineUnavailable(f"The FHIR validator server exited with status {self.process.returncode}.\n{tail}")
+            nonce = _nonce_of(self.url, timeout=2)
+            if nonce == self.nonce:
+                return self
+            if nonce is not None:
+                self.stop()
+                raise EngineUnavailable(f"Port {self.port} is answered by a different validator server.")
+            time.sleep(0.25)
+        self.stop()
+        raise EngineUnavailable(f"The FHIR validator server did not start within {self.startup_timeout:.0f} seconds.")
+
+    def stop(self) -> None:
+        process, self.process = self.process, None
+        if process is None or process.poll() is not None:
+            return
+        try:
+            urllib.request.urlopen(urllib.request.Request(self.url + "/stop", data=b"", method="POST"), timeout=5).close()
+            process.wait(timeout=15)
+        except (OSError, subprocess.TimeoutExpired):
+            process.terminate()
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+    def engine(self) -> "WarmEngine":
+        return WarmEngine(self.url, self.nonce, ig_version=self.release.version, tx=self.tx)
+
+    def state(self) -> dict[str, object]:
+        return {
+            "url": self.url, "nonce": self.nonce, "ig_version": self.release.version, "tx": self.tx,
+            "pid": self.process.pid if self.process else None, "validator_version": VALIDATOR["version"],
+        }
+
+    def __enter__(self) -> "WarmValidator":
+        return self.start()
+
+    def __exit__(self, *_: object) -> None:
+        self.stop()
+
+
+class WarmEngine:
+    """Validate over HTTP against a running :class:`WarmValidator`."""
+
+    def __init__(self, url: str, nonce: str, *, ig_version: str, tx: str | None, timeout: float = 300) -> None:
+        self.url = url.rstrip("/")
+        self.nonce = nonce
+        self.ig_version = ig_version
+        self.tx = tx
+        self.timeout = timeout
+
+    @classmethod
+    def from_state(cls, layout: Layout | None = None) -> "WarmEngine":
+        """Connect to the validator started by ``sdc-validate serve``."""
+        path = state_path(layout)
+        try:
+            state = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise EngineUnavailable("No warm FHIR validator is running. Start one with `sdc-validate serve`.") from exc
+        if state.get("validator_version") != VALIDATOR["version"]:
+            raise EngineUnavailable("The running warm FHIR validator is a different version. Restart `sdc-validate serve`.")
+        return cls(state["url"], state["nonce"], ig_version=state["ig_version"], tx=state.get("tx"))
+
+    def validate(
+        self, inputs: Sequence[EngineInput], *, release: IgRelease, tx: str | None,
+    ) -> list[dict[str, object]]:
+        if release.version != self.ig_version or (tx or None) != (self.tx or None):
+            running = f"IG {self.ig_version}" + (f" with --tx {self.tx}" if self.tx else " without a terminology server")
+            raise EngineUnavailable(
+                f"The warm FHIR validator was started for {running}. "
+                "Restart `sdc-validate serve` with matching --ig-version and --tx options."
+            )
+        return [self._post(item) for item in inputs]
+
+    def _post(self, item: EngineInput) -> dict[str, object]:
+        query = urllib.parse.urlencode({"profile": item.profile})
+        request = urllib.request.Request(
+            f"{self.url}/validateResource?{query}", data=item.content.encode("utf-8"), method="POST",
+            headers={"Content-Type": MEDIA_TYPES[item.format], "Accept": "application/fhir+json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                nonce, body = response.headers.get(NONCE_HEADER), response.read()
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            raise EngineUnavailable(f"The warm FHIR validator returned HTTP {exc.code}: {detail}") from exc
+        except OSError as exc:
+            raise EngineUnavailable(f"The warm FHIR validator at {self.url} is not reachable: {exc}") from exc
+        if nonce != self.nonce:
+            raise EngineUnavailable(f"{self.url} is not the warm FHIR validator started by `sdc-validate serve`.")
+        try:
+            outcome = json.loads(body)
+        except ValueError as exc:
+            raise EngineUnavailable("The warm FHIR validator returned an unreadable result.") from exc
+        if not isinstance(outcome, dict) or outcome.get("resourceType") != "OperationOutcome":
+            raise EngineUnavailable("The warm FHIR validator did not return an OperationOutcome.")
+        return outcome
+
+
+def state_path(layout: Layout | None = None) -> Path:
+    return (layout or default_layout()).root / "warm.json"
+
+
+def write_state(validator: WarmValidator) -> Path:
+    path = state_path(validator.layout)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=".warm-")
+    with os.fdopen(handle, "w", encoding="utf-8") as output:
+        json.dump(validator.state(), output, indent=2)
+    os.replace(temporary, path)
+    return path
+
+
+def clear_state(validator: WarmValidator) -> None:
+    path = state_path(validator.layout)
+    try:
+        if json.loads(path.read_text(encoding="utf-8")).get("nonce") == validator.nonce:
+            path.unlink()
+    except (OSError, ValueError):
+        pass

@@ -114,10 +114,23 @@ uv run sdc-validate tests/fixtures/fhir/valid tests/fixtures/valid/cap-ecp.hl7
 | `--ig-version 2.0.0` | STU 2 (published 2025-10-03). Bundles are checked against the US Pathology Bundle. |
 | `--tx <url>` | Check codes against a FHIR terminology server. This sends the coded content of each resource to that server. |
 | `--engine batch` | Launch the validator once for all FHIR inputs in the run. |
+| `--engine warm` | Use the warm validator started by `sdc-validate serve`. Its `--ig-version` and `--tx` must match. |
 
 FHIR validation is offline by default: the validator runs with `-tx n/a -no-http-access`, so it makes no network requests. Without a terminology server it cannot confirm LOINC, SNOMED CT, UCUM, or VSAC value-set membership. It reports those checks as warnings, and each report carries a coverage notice saying so.
 
 Output uses the same report shape and exit codes as the HL7 v2 path. `ruleset_version` is the IG package and version, `profile` is the top-level profile checked, and each finding's `rule_id` is the validator's message id (or the issue code when it has none). One input prints one report; several inputs print a text block per file, or JSON `{"results": [{"path": ..., "report": ...}]}`. Exit codes are `0` when no input has errors, `1` when any input has errors, and `2` when any input is unreadable or unsupported, or the FHIR engine is unavailable. A missing Java runtime, jar, or package cache is never reported as a pass.
+
+### Warm validator and HTTP endpoint
+
+Each batch run pays the validator's startup cost, about 6 to 20 seconds. `sdc-validate serve` pays it once and keeps the engine loaded:
+
+```sh
+uv run sdc-validate serve --ig-version 1.0.1 --port 8780
+curl -s -X POST --data-binary @tests/fixtures/fhir/valid/1.0.1/exchange-bundle.json http://127.0.0.1:8780/validate
+uv run sdc-validate --engine warm tests/fixtures/fhir/valid/1.0.1
+```
+
+`serve` starts the official validator's built-in server on a random loopback port, then listens on `127.0.0.1:<port>` (default `8780`). `POST /validate` takes one HL7 v2 message or FHIR resource as the request body and returns the same JSON report as `--format json`. It responds `400` for unreadable or unsupported input and `503` when the FHIR engine is unavailable. Requests after startup take tens of milliseconds. `sdc-validate --engine warm` finds the running validator through `warm.json` in the cache directory and confirms its identity with a per-start nonce. Stop the server with `Ctrl-C`. Both servers listen on loopback only; other users on the same machine can reach them.
 
 `lri-validate` is unchanged and does not validate FHIR. The single-file HTML page does not validate FHIR either.
 
