@@ -98,3 +98,34 @@ def test_cli_exit_codes_live(engine: BatchEngine, tmp_path) -> None:  # type: ig
     invalid = _cli(str(negative))
     assert invalid.returncode == 1, invalid.stderr
     assert "Validation_VAL_Profile_Minimum" in invalid.stdout
+
+
+@pytest.fixture(scope="module", params=["1.0.1", "2.0.0"])
+def warm(engine: BatchEngine, request: pytest.FixtureRequest):  # type: ignore[no-untyped-def]
+    from lri_validator.fhir.engine import WarmValidator
+
+    with WarmValidator(ig_release(request.param)) as validator:
+        yield validator
+
+
+def test_warm_engine_matches_batch_engine(warm, live_reports: dict[str, object]) -> None:  # type: ignore[no-untyped-def]
+    version = warm.release.version
+    names = [relative for relative in fhir_valid_fixtures() if fhir_ig_version(relative) == version]
+    names += [case["name"] for case in FHIR_CASES if fhir_ig_version(case["base"]) == version]
+    texts = {relative: (FHIR_VALID / relative).read_text(encoding="utf-8") for relative in fhir_valid_fixtures()}
+    texts.update({case["name"]: apply_fhir_case(case) for case in FHIR_CASES})
+    reports = validate_fhir_many([texts[name] for name in names], ig_version=version, engine=warm.engine())
+    for name, report in zip(names, reports):
+        assert report.to_dict() == live_reports[name].to_dict(), name
+
+
+def test_warm_engine_second_request_skips_startup(warm) -> None:  # type: ignore[no-untyped-def]
+    import time
+
+    relative = next(relative for relative in fhir_valid_fixtures() if fhir_ig_version(relative) == warm.release.version)
+    text = (FHIR_VALID / relative).read_text(encoding="utf-8")
+    engine = warm.engine()
+    validate_fhir_many([text], ig_version=warm.release.version, engine=engine)
+    started = time.monotonic()
+    validate_fhir_many([text], ig_version=warm.release.version, engine=engine)
+    assert time.monotonic() - started < 5
