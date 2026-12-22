@@ -126,3 +126,7 @@ Current artifact SHA-256:
 Local syntax validation does not transmit or persist the message. The optional content check transmits only the values disclosed in its panel. Reports and cache entries contain normalized registry codes, public SEER response data, and request metadata; they do not contain the raw message or arbitrary narrative text.
 
 All tracked HL7 fixtures are independently synthetic and contain no patient, provider, facility, accession, or message values copied from a real source. See [NOTICE.md](NOTICE.md) for attribution and use limits.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). [NOTICE.md](NOTICE.md) lists the third-party sources and marks that the license does not cover.
